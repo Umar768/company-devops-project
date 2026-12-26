@@ -1,2 +1,1 @@
-# Company DevOps Project
-This project demonstrates professional DevOps practices.
+This project follows enterprise-grade DevOps standards.
