@@ -1,2 +1,1 @@
-# Company DevOps Project
-This project demonstrates professional DevOps practices.
+Application is deployed using automated DevOps pipelines.
