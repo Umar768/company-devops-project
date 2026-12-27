@@ -1,0 +1,33 @@
+name: Company Project CI
+
+on:
+  push:
+    branches:
+      - main
+      - feature/bisect-lab
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  validate:
+    name: Validate Project
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check required files
+        run: |
+          test -f README.md
+          test -f DEPLOYMENT.md
+          test -f MONITORING.md
+          test -f LOGIN.md
+          echo "All required documentation files exist."
+
+      - name: Validate documentation content
+        run: |
+          grep -q "Monitoring" MONITORING.md
+          grep -q "Deployment" DEPLOYMENT.md
+          echo "Documentation validation passed."
